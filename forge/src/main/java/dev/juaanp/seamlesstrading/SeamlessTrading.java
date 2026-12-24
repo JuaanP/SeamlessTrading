@@ -1,6 +1,6 @@
 package dev.juaanp.seamlesstrading;
 
-import net.neoforged.fml.common.Mod;
+import net.minecraftforge.fml.common.Mod;
 
 @Mod("seamlesstrading")
 public class SeamlessTrading {

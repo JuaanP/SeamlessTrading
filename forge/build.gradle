@@ -1,0 +1,34 @@
+plugins {
+id 'multiloader-loader'
+id 'net.minecraftforge.gradle'
+id 'org.spongepowered.mixin'
+}
+
+mixin {
+add(sourceSets.main, "${mod_id}.refmap.json")
+config("${mod_id}.mixins.json")
+}
+
+minecraft {
+mappings channel: 'official', version: minecraft_version
+copyIdeResources = true
+}
+
+dependencies {
+minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+jar {
+manifest {
+attributes(['MixinConfigs': "${mod_id}.mixins.json"])
+}
+}
+
+jar.finalizedBy('reobfJar')
+
+sourceSets.each {
+def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
+it.output.resourcesDir = dir
+it.java.destinationDirectory = dir
+}
