@@ -1,6 +1,6 @@
 package dev.juaanp.seamlesstrading.mixin;
 
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.world.item.trading.MerchantOffers;
 import org.spongepowered.asm.mixin.Final;
@@ -22,7 +22,7 @@ public abstract class MerchantScreenMixinClient {
     private static int NUMBER_OF_OFFER_BUTTONS;
 
     @Inject(method={"renderScroller"}, at={@At(value="TAIL")})
-    private void seamlessTrading$autoScroll(GuiGraphics graphics, int xo, int yo, MerchantOffers merchantOffers, CallbackInfo ci) {
+    private void seamlessTrading$autoScroll(PoseStack graphics, int xo, int yo, MerchantOffers merchantOffers, CallbackInfo ci) {
         int offerSize = merchantOffers.size();
         if (this.seamlessTrading$previousOfferSize != offerSize) {
             if (this.seamlessTrading$previousOfferSize >= NUMBER_OF_OFFER_BUTTONS - 1) {
