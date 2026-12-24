@@ -1,7 +1,7 @@
 package dev.juaanp.seamlesstrading.mixin;
 
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.npc.villager.Villager;
+
+import net.minecraft.world.entity.npc.Villager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,7 +14,7 @@ public abstract class VillagerMixin {
     private boolean increaseProfessionLevelOnUpdate;
 
     @Shadow
-    private void increaseMerchantCareer(ServerLevel level) {
+    private void increaseMerchantCareer() {
     }
 
     @Shadow
@@ -22,9 +22,9 @@ public abstract class VillagerMixin {
     }
 
     @Inject(method={"customServerAiStep"}, at={@At(value="HEAD")})
-    private void seamlessTrading$ignoreMerchantTimer(ServerLevel level, CallbackInfo ci) {
+    private void seamlessTrading$ignoreMerchantTimer(CallbackInfo ci) {
         if (this.increaseProfessionLevelOnUpdate) {
-            this.increaseMerchantCareer(level);
+            this.increaseMerchantCareer();
             this.resendOffersToTradingPlayer();
             this.increaseProfessionLevelOnUpdate = false;
         }

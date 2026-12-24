@@ -14,20 +14,14 @@
     "license": "${license}",
     "icon": "assets/${mod_id}/icon.png",
     "environment": "*",
-    "entrypoints": {
-        "main": [
-            "dev.juaanp.seamlesstrading.SeamlessTrading"
-        ]
-    },
+
     "mixins": [
         "${mod_id}.mixins.json"
     ],
     "depends": {
-        "fabricloader": ">=${fabric_loader_version}",
+"fabricloader": "*",
         "minecraft": "~${minecraft_version}",
         "java": ">=${java_version}"
-    },
-    "suggests": {
-        "another-mod": "*"
-    }
+}
+
 }
